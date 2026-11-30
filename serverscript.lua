@@ -7,7 +7,7 @@
 -- After "Vote for next track", ALL following messages
 -- are scanned until voting ends.
 --
--- If exactly ONE of the 6 normal tracks is missing,
+-- If exactly ONE of the 7 normal tracks is missing,
 -- that track becomes "Keep on current track" and uses /vt 0.
 --
 -- /vt 0 = Stay on current track
@@ -43,7 +43,8 @@ local voteCommands = {
     BurnoutParadise = nil,
     ["Brooklyn Park"] = nil,
     ["Union Island"] = nil,
-    Drift = nil
+    Drift = nil,
+    ["Winter Passage"] = nil
 }
 
 
@@ -85,7 +86,8 @@ local votes = {
     { name = "BurnoutParadise", commandName = "BurnoutParadise" },
     { name = "Brooklyn Park", commandName = "Brooklyn Park" },
     { name = "Union Island", commandName = "Union Island" },
-    { name = "Drift", commandName = "Drift" }
+    { name = "Drift", commandName = "Drift" },
+    { name = "Winter Passage", commandName = "Winter Passage" }
 }
 
 
@@ -152,6 +154,11 @@ local function getTrackName(name)
 
     if normalized == "drift" then
         return "Drift"
+    end
+
+
+    if normalized == "winterpassage" then
+        return "Winter Passage"
     end
 
 
@@ -623,6 +630,7 @@ ac.onChatMessage(function(message, author)
         voteCommands["Brooklyn Park"] = nil
         voteCommands["Union Island"] = nil
         voteCommands.Drift = nil
+        voteCommands["Winter Passage"] = nil
 
 
         --------------------------------------------------
