@@ -906,7 +906,7 @@ function script.drawUI()
 
         vec2(
             500,
-            700
+            750
         ),
 
         false,
